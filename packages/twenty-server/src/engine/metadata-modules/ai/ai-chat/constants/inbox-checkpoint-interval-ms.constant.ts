@@ -1,1 +1,0 @@
-export const INBOX_CHECKPOINT_INTERVAL_MS = 2_000;

@@ -1,2 +1,0 @@
-export const ADD_PAGE_LAYOUT_IS_FULL_WIDTH_UPGRADE_COMMAND_NAME =
-  '2.72.0_AddPageLayoutIsFullWidthFastInstanceCommand_1796827704000';

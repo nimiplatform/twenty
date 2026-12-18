@@ -1,1 +1,0 @@
-export const INBOX_PREVIEW_TEXT_MAX_LENGTH = 1_000;

@@ -1,1 +1,0 @@
-export const FORMULA_JOIN_MAXIMUM_VALUE_COUNT = 50;

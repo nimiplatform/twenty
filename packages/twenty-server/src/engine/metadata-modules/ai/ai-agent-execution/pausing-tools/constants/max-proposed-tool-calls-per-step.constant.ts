@@ -1,1 +1,0 @@
-export const MAX_PROPOSED_TOOL_CALLS_PER_STEP = 20;

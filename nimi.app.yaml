@@ -1,0 +1,79 @@
+schema_version: 2
+app_id: io.github.nimiplatform.twenty
+profile: standalone
+manifest_role: submitted-input
+carriers:
+  - managed-web
+  - web
+public_slug: twenty
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: Twenty
+    summary: Local-first open-source B2B CRM workspace with People, Companies, an interactive Opportunities Kanban pipeline with weighted revenue forecasting, Tasks & Notes, CSV/JSON portability, and an on-demand Nimi AI CRM Assistant.
+  zh:
+    display_name: Twenty 开源现代 CRM
+    summary: 本地优先的开源 B2B 客户关系管理工作台，支持联系人、公司账户、交互式商机看板与加权管道预测、任务与纪要、CSV/JSON 导入导出，以及按需调用的 Nimi AI 销售助手。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: crm_analyst
+    capability_contract: text.generate
+    label: AI CRM Assistant
+    description: Extracts structured Company, Person, Opportunity, and follow-up Task records from raw call or email notes, and analyzes pipeline health to draft personalized outreach emails.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4467
+  web:
+    command: pnpm run dev:web
+    local_port: 4467
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories:
+      - contacts
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Twenty.com, PBC and contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/twenty
+  support_url: https://github.com/nimiplatform/twenty/issues

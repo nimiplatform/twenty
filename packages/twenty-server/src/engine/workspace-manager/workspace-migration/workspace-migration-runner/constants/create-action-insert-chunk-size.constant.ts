@@ -1,1 +1,0 @@
-export const CREATE_ACTION_INSERT_CHUNK_SIZE = 500;

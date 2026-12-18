@@ -1,1 +1,0 @@
-export const SECTION_HEADER_MEASURE_PX = 640;

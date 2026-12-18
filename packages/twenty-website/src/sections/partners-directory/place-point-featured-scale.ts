@@ -1,1 +1,0 @@
-export const PLACE_POINT_FEATURED_SCALE = 1.25;

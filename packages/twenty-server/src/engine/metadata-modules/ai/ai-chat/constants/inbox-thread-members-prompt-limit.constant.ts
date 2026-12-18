@@ -1,1 +1,0 @@
-export const INBOX_THREAD_MEMBERS_PROMPT_LIMIT = 20;

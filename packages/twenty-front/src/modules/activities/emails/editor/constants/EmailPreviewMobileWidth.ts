@@ -1,1 +1,0 @@
-export const EMAIL_PREVIEW_MOBILE_WIDTH = 375;

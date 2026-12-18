@@ -1,1 +1,0 @@
-export const EXTRACT_JSON_PATHS_MAX_FILE_BYTES = 50 * 1024 * 1024;

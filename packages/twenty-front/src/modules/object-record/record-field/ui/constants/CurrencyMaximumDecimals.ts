@@ -1,1 +1,0 @@
-export const CURRENCY_MAXIMUM_DECIMALS = 5;

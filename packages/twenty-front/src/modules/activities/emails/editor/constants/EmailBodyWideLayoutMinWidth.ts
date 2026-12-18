@@ -1,1 +1,0 @@
-export const EMAIL_BODY_WIDE_LAYOUT_MIN_WIDTH = 720;

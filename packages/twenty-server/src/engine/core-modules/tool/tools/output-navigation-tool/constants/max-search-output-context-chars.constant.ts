@@ -1,1 +1,0 @@
-export const MAX_SEARCH_OUTPUT_CONTEXT_CHARS = 2000;

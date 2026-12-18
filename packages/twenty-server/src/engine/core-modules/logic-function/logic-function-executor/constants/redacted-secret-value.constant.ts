@@ -1,1 +1,0 @@
-export const REDACTED_SECRET_VALUE = '[REDACTED]';

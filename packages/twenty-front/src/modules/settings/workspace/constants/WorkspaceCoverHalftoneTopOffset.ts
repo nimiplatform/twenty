@@ -1,1 +1,0 @@
-export const WORKSPACE_COVER_HALFTONE_TOP_OFFSET = '-44%';

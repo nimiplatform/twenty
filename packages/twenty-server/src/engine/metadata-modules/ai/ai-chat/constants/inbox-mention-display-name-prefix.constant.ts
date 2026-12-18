@@ -1,1 +1,0 @@
-export const INBOX_MENTION_DISPLAY_NAME_PREFIX = '@';

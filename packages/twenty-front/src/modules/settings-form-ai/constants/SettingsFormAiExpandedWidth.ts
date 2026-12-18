@@ -1,1 +1,0 @@
-export const SETTINGS_FORM_AI_EXPANDED_WIDTH = '384px';
