@@ -1,21 +1,16 @@
-# Dependencies
+# Dependencies & build outputs
 node_modules/
-.pnpm-store/
-
-# Build & Vite caches
-.vite/
 dist/
 dist-web/
+dist-electron/
+dist-electron-package/
+.vite/
+**/.vite/
 *.nimiapp
-
-# Nimi derived local outputs
 .nimi/local/
+coverage/
 
-# Env & editor files
-.env
-.env.*
-!.env.example
+# Environment & local OS artifacts
+.env*
 .DS_Store
 Thumbs.db
-*.log
-coverage/

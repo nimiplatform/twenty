@@ -1,4 +1,4 @@
-export function TwentyLogo({ size = 20 }: { readonly size?: number }) {
+export function TwentyLogo({ size = 24 }: { readonly size?: number }) {
   return (
     <svg
       width={size}

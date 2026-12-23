@@ -1,43 +1,24 @@
-# Twenty — 开源现代 CRM
+# Twenty — 原生 CRM 桌面伴侣
 
-Twenty 是一款本地优先的现代 B2B 客户关系管理工作台，改编自开源（AGPL-3.0）上游项目 [Twenty](https://github.com/twentyhq/twenty)。在简洁高密度的界面中管理联系人、公司账户、商机看板及关联任务与纪要，所有 CRM 数据均保存在本地设备。
+直接连接你的真实 **Twenty Cloud**（`https://api.twenty.com`）或自托管 **Twenty CRM** 服务器，通过官方 **Twenty Core REST API**（`/rest/companies`、`/rest/people`、`/rest/opportunities`、`/rest/notes`、`/rest/tasks`）浏览和搜索公司、联系人、商机与活动记录，显式确认写入真实纪要与任务，并按需调用 **AI 销售简报与跟进助手**。
 
-## 快速上手
+## 当前支持能力
 
-1. **开箱即用的 B2B 销售工作区** — 首次打开即可离线下浏览内置示例工作区，包含 6 家公司、10 位联系人、覆盖各阶段的 8 个商机以及关联任务与跟进纪要。
-2. **交互式商机看板与加权预测** — 按 **Incoming → Meeting → Proposal → Negotiation → Won / Lost** 阶段管理商机，支持卡片按钮一键推进或拖拽切换阶段，实时计算活跃管道总额、加权预测营收、已赢单金额与赢单率，并支持看板与表格视图切换。
-3. **记录详情抽屉与关联视图** — 点击任意联系人、公司或商机即可在右侧滑出详情面板，直接内联编辑字段、跳转关联记录、记录时间线纪要与跟进任务。
-4. **CSV 导入导出与 JSON 备份** — 从左侧栏打开 **Import & Backup**，随时导出联系人/公司/商机 CSV、导入 CSV 数据，或下载与恢复完整 JSON 工作区快照。
+- **Twenty REST API 安全连接**：输入 Twenty 服务器地址与工作区 Bearer API 密钥。Electron 主进程代理通过 `GET /rest/companies?limit=1` 验证密钥，并仅向白名单源注入 `Authorization: Bearer`。
+- **实时浏览与检索客户数据**：实时加载公司、联系人、商机管道、纪要与任务，启动默认未连接，零虚假示例数据。
+- **真实写入纪要、任务与商机状态**：通过主进程代理强制的显式用户确认，真实创建纪要/任务并更新任务状态或商机阶段。
+- **按需 AI CRM 简报与跟进起草助手**：调用 Nimi `crm_analyst` 槽位总结客户与管道风险或起草跟进文案；默认剔除原始邮箱与手机号，AI 仅提供建议，不自动修改 CRM 数据或发送邮件。
 
-## 按需调用的 AI 销售助手（Nimi Runtime）
+## 轻量化伴侣范围与完整服务端区别
 
-点击顶部栏的 **AI Assistant** 按钮即可按需通过已连接的 Nimi PC（`crm_analyst` 槽位）使用 AI 能力：
+- 本应用是**原生桌面 REST API 伴侣**，不包含内置的 NestJS、PostgreSQL 或 Redis 服务端。自定义对象建模、邮件/日历同步、自动化工作流与团队权限配置仍由你的 Twenty 服务器承担。
 
-- **会议/邮件纪要提取** — 粘贴原始客户沟通笔记（或一键载入示例笔记），自动解析结构化的公司、联系人、商机与跟进任务，确认后一键 **Save to CRM** 写入工作区。
-- **管道健康诊断与跟进邮件起草** — 分析活跃商机与停滞商机，列出优先跟进建议并生成个性化跟进邮件草稿。
+## 联系人 PII 与凭据保护
 
-若 Nimi 未连接或尚未配置 `crm_analyst` 模型，点击 AI 操作会打开 Nimi Center 引导配置，不会清空或中断本地 CRM 数据。
+- Bearer API 密钥通过 Electron `safeStorage` 加密存储（`twenty-companion/connection.json`，原子 `0600` 写入），从不明文落盘。
+- 联系人与商机数据仅保存在内存中，绝不写入 `localStorage`。在断开连接、退出 Nimi、撤销授权（`snapshot.revoked`）或切换账号（`view.viewKey` 变更）时，立即中止请求并清空全部凭据与内存 PII 数据。
 
-## 跨应用集成
+## 限制与帮助
 
-连接到 Nimi Runtime 后，Twenty 会被动提供 `io.github.nimiplatform.twenty.crm.v1` 只读集成能力，供获授权的 Nimi 应用或智能体查询本地 CRM：
-
-- `crm.list_opportunities` — 查询商机列表及公司、联系人、金额、加权预测与阶段统计。
-- `crm.list_contacts` — 查询联系人列表及所属公司、职位、邮箱、标签与关联商机统计。
-
-## 数据与隐私
-
-- 所有公司、联系人、商机、任务与纪要数据均保存在本地浏览器 `localStorage` 中。
-- 不依赖外部 CRM 后端，不含遥测或第三方账户登录。
-- 仅在您于 **AI CRM Assistant** 抽屉中主动提交时，相关笔记或管道摘要才会发送至您配置的 Nimi Runtime 模型。
-
-## 限制说明
-
-- 本独立版完全在客户端运行，无需 NestJS、PostgreSQL 或 Redis 服务端组件，不包含多用户实时云端同步或企业版服务端功能。
-- 本地数据与当前浏览器配置或应用源绑定，清理站点数据前建议先导出 JSON 备份。
-
-## 帮助与上游项目
-
-- Twenty Nimi 适配与问题反馈：https://github.com/nimiplatform/twenty/issues
-- 上游 Twenty 仓库（AGPL-3.0）：https://github.com/twentyhq/twenty
-- 上游 Twenty 文档：https://docs.twenty.com
+- 伴侣代理默认阻止 `DELETE` 操作，如需删除或合并客户记录请在 Twenty Web 端完成。
+- 基于 [twentyhq/twenty](https://github.com/twentyhq/twenty)（AGPL-3.0-only）适配。反馈请前往 [nimiplatform/twenty](https://github.com/nimiplatform/twenty/issues)。
