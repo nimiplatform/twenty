@@ -21,4 +21,4 @@
 ## 限制与帮助
 
 - 伴侣代理默认阻止 `DELETE` 操作，如需删除或合并客户记录请在 Twenty Web 端完成。
-- 基于 [twentyhq/twenty](https://github.com/twentyhq/twenty)（AGPL-3.0-only）适配。反馈请前往 [nimiplatform/twenty](https://github.com/nimiplatform/twenty/issues)。
+- 基于 [twentyhq/twenty](https://github.com/twentyhq/twenty)（AGPL-3.0-only）适配。反馈请前往 [Nimi 问题反馈](https://github.com/nimiplatform/nimi/issues)。

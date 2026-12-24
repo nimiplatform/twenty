@@ -27,4 +27,4 @@ Connect directly to your real **Twenty Cloud** (`https://api.twenty.com`) or sel
 ## Limits and help
 
 - Destructive record deletions (`DELETE`) are blocked by the companion proxy by default; delete or merge records in your Twenty web UI.
-- Adapted under the AGPL-3.0-only license from [twentyhq/twenty](https://github.com/twentyhq/twenty). Report Nimi companion issues at [nimiplatform/twenty](https://github.com/nimiplatform/twenty/issues).
+- Adapted under the AGPL-3.0-only license from [twentyhq/twenty](https://github.com/twentyhq/twenty). Report Nimi companion issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).
